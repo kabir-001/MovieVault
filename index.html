@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieVault - Free Movies, Series & Short Dramas</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#070a13',
+                        cardBg: '#121824',
+                        appRed: '#dc2626',
+                        appRedHover: '#b91c1c',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glow-red {
+            box-shadow: 0 0 40px -10px rgba(220, 38, 38, 0.4);
+        }
+        .phone-frame {
+            border: 12px solid #1a2234;
+            border-radius: 44px;
+            background: #000000;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 min-h-screen selection:bg-red-600 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-darkBg/90 backdrop-blur-md border-b border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-rose-500 flex items-center justify-center glow-red">
+                    <i data-lucide="film" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-gray-200 to-red-500 bg-clip-text text-transparent">MovieVault</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                <a href="#trending" class="hover:text-white transition">Live Catalog</a>
+                <a href="#ui-showcase" class="hover:text-white transition">App Screens</a>
+                <a href="#download" class="hover:text-white transition">Download</a>
+            </div>
+            <div>
+                <a href="https://www.mediafire.com/file/oyvq8by9ptyrsts/MovieVault.apk/file" target="_blank" class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-appRed hover:bg-appRedHover text-white shadow-lg shadow-red-600/35 transition transform hover:-translate-y-0.5 flex items-center space-x-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Download APK</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-24 md:pt-44 md:pb-32 overflow-hidden">
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                <span>Live TMDB Catalog • 100% Free & No Login</span>
+            </div>
+            <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight mb-8">
+                Stream Movies, Series & Short Dramas <span class="bg-gradient-to-r from-red-500 to-rose-400 bg-clip-text text-transparent">100% Free</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                Interconnected with the same TMDB catalog as the Android app. Explore trending titles, offline downloads, and shorts.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://www.mediafire.com/file/oyvq8by9ptyrsts/MovieVault.apk/file" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold bg-appRed hover:bg-appRedHover text-white shadow-xl shadow-red-600/30 flex items-center justify-center space-x-3 transition transform hover:-translate-y-1">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    <span>Download APK from MediaFire</span>
+                </a>
+                <a href="#trending" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold bg-cardBg hover:bg-gray-800 text-gray-200 border border-gray-800 flex items-center justify-center space-x-3 transition">
+                    <i data-lucide="film" class="w-5 h-5 text-red-500"></i>
+                    <span>View Live Catalog</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live TMDB Catalog Section (Interconnected with App Data) -->
+    <section id="trending" class="py-20 bg-darkBg/80 border-t border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mb-2">🔥 Trending This Week (Live TMDB)</h2>
+                    <p class="text-gray-400 text-sm">Same movie catalog fetched live in both Android App & Website.</p>
+                </div>
+                <div class="mt-4 md:mt-0 bg-[#121824] border border-gray-800 px-4 py-2 rounded-xl text-xs text-gray-300 flex items-center space-x-2">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-red-500 animate-spin"></i>
+                    <span>Synced with App Catalog</span>
+                </div>
+            </div>
+
+            <!-- Movie Grid Container -->
+            <div id="movie-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- Loading state -->
+                <div class="col-span-full text-center py-12 text-gray-500">Loading live trending movies...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App UI & UX Match Showcase -->
+    <section id="ui-showcase" class="py-24 bg-darkBg/60 border-t border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-4">App UI & UX Preview</h2>
+                <p class="text-gray-400 text-lg">Designed to match your Android application screens.</p>
+            </div>
+
+            <!-- UI Showcase Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- 1. Search & Catalog Screen -->
+                <div class="phone-frame flex flex-col justify-between h-[580px]">
+                    <div class="p-4 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-3 text-[11px] text-gray-400">
+                            <span class="font-bold">3:21</span>
+                            <span class="flex items-center space-x-1"><span>78%</span><i data-lucide="battery" class="w-3 h-3"></i></span>
+                        </div>
+                        <h3 class="text-base font-extrabold tracking-wide mb-3">SEARCH MOVIES & TV</h3>
+                        <div class="bg-[#111827] border border-gray-800 rounded-xl px-3 py-2.5 flex items-center space-x-2 text-xs text-gray-400 mb-4">
+                            <i data-lucide="search" class="w-4 h-4 text-gray-500"></i>
+                            <span>Search movies, series, anime...</span>
+                        </div>
+                        <p class="text-xs font-bold text-gray-300 mb-3">Trending This Week</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-[#111827] rounded-xl p-1.5 border border-gray-800/80">
+                                <div class="relative h-24 bg-gradient-to-b from-gray-800 to-gray-900 rounded-lg overflow-hidden flex items-end p-1">
+                                    <span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-extrabold px-1 rounded">MOVIE</span>
+                                    <span class="absolute top-1 right-1 bg-black/60 text-amber-400 text-[8px] font-bold px-1 rounded flex items-center"><i data-lucide="star" class="w-2.5 h-2.5 fill-amber-400 mr-0.5"></i>6.6</span>
+                                    <p class="text-[9px] font-bold text-white leading-tight">Avengers</p>
+                                </div>
+                                <span class="text-[8px] text-gray-400 mt-1 block">2026 • Movie</span>
+                            </div>
+                            <div class="bg-[#111827] rounded-xl p-1.5 border border-gray-800/80">
+                                <div class="relative h-24 bg-gradient-to-b from-amber-900/40 to-gray-900 rounded-lg overflow-hidden flex items-end p-1">
+                                    <span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-extrabold px-1 rounded">MOVIE</span>
+                                    <span class="absolute top-1 right-1 bg-black/60 text-amber-400 text-[8px] font-bold px-1 rounded flex items-center"><i data-lucide="star" class="w-2.5 h-2.5 fill-amber-400 mr-0.5"></i>7.5</span>
+                                    <p class="text-[9px] font-bold text-white leading-tight">Dune Part 3</p>
+                                </div>
+                                <span class="text-[8px] text-gray-400 mt-1 block">2026 • Movie</span>
+                            </div>
+                            <div class="bg-[#111827] rounded-xl p-1.5 border border-gray-800/80">
+                                <div class="relative h-24 bg-gradient-to-b from-yellow-800/40 to-gray-900 rounded-lg overflow-hidden flex items-end p-1">
+                                    <span class="absolute top-1 left-1 bg-red-600 text-white text-[8px] font-extrabold px-1 rounded">MOVIE</span>
+                                    <span class="absolute top-1 right-1 bg-black/60 text-amber-400 text-[8px] font-bold px-1 rounded flex items-center"><i data-lucide="star" class="w-2.5 h-2.5 fill-amber-400 mr-0.5"></i>7.5</span>
+                                    <p class="text-[9px] font-bold text-white leading-tight">Hollywood</p>
+                                </div>
+                                <span class="text-[8px] text-gray-400 mt-1 block">2026 • Movie</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#0b0f19] border-t border-gray-800/80 py-2.5 px-4 flex justify-between items-center text-[10px] text-gray-400">
+                        <div class="flex flex-col items-center"><i data-lucide="home" class="w-4 h-4 mb-0.5"></i><span>Home</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="video" class="w-4 h-4 mb-0.5"></i><span>Shorts</span></div>
+                        <div class="flex flex-col items-center text-red-500 font-bold"><i data-lucide="search" class="w-4 h-4 mb-0.5"></i><span>Search</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="bookmark" class="w-4 h-4 mb-0.5"></i><span>My List</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="shield" class="w-4 h-4 mb-0.5"></i><span>Admin</span></div>
+                    </div>
+                </div>
+
+                <!-- 2. Short Dramas Screen -->
+                <div class="phone-frame flex flex-col justify-between h-[580px]">
+                    <div class="p-4 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-3 text-[11px] text-gray-400">
+                            <span class="font-bold">3:21</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-sm font-extrabold tracking-wide">SHORT DRAMAS</h3>
+                            <span class="text-[10px] bg-gray-800 px-2 py-0.5 rounded-full text-gray-300">1 / 6</span>
+                        </div>
+                        <div class="relative h-48 bg-gradient-to-t from-gray-900 via-slate-900 to-indigo-950 rounded-2xl overflow-hidden flex flex-col justify-center items-center border border-gray-800 mb-3 shadow-inner">
+                            <div class="w-10 h-10 rounded-full bg-black/60 border border-white/20 flex items-center justify-center shadow-lg">
+                                <i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-1">
+                            <span class="bg-red-600 text-[9px] px-1.5 py-0.5 rounded font-extrabold text-white">FREE</span>
+                            <span class="text-[10px] bg-red-600/20 text-red-400 px-1.5 py-0.5 rounded font-bold">1 EPISODES</span>
+                        </div>
+                        <h4 class="text-base font-extrabold tracking-wide mb-1">ESHREF TEK</h4>
+                        <p class="text-[9px] text-gray-400 mb-2">2026 • PG-13</p>
+                        <button class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-2 rounded-xl flex items-center justify-center space-x-1 shadow-lg shadow-red-600/30 mt-2">
+                            <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i>
+                            <span>Watch Ep 1 Free</span>
+                        </button>
+                    </div>
+                    <div class="bg-[#0b0f19] border-t border-gray-800/80 py-2.5 px-4 flex justify-between items-center text-[10px] text-gray-400">
+                        <div class="flex flex-col items-center"><i data-lucide="home" class="w-4 h-4 mb-0.5"></i><span>Home</span></div>
+                        <div class="flex flex-col items-center text-red-500 font-bold"><i data-lucide="video" class="w-4 h-4 mb-0.5"></i><span>Shorts</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="search" class="w-4 h-4 mb-0.5"></i><span>Search</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="bookmark" class="w-4 h-4 mb-0.5"></i><span>My List</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="shield" class="w-4 h-4 mb-0.5"></i><span>Admin</span></div>
+                    </div>
+                </div>
+
+                <!-- 3. My Library Screen -->
+                <div class="phone-frame flex flex-col justify-between h-[580px]">
+                    <div class="p-4 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-3 text-[11px] text-gray-400">
+                            <span class="font-bold">3:21</span>
+                            <span>78%</span>
+                        </div>
+                        <h3 class="text-base font-extrabold tracking-wide mb-0.5">MY LIBRARY</h3>
+                        <p class="text-[10px] text-gray-400 mb-4">Saved on this device • 100% Free</p>
+                        <div class="mb-3">
+                            <h4 class="text-xs font-bold text-gray-300">My List</h4>
+                            <p class="text-[10px] text-gray-500">0 saved titles</p>
+                        </div>
+                        <div class="bg-[#111827] border border-gray-800/90 rounded-2xl p-5 text-center mt-4">
+                            <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 mx-auto flex items-center justify-center mb-3">
+                                <i data-lucide="bookmark" class="w-5 h-5 text-red-500"></i>
+                            </div>
+                            <h5 class="text-xs font-bold mb-1">Your list is empty</h5>
+                            <p class="text-[10px] text-gray-400 mb-4">Save free movies, series, and short dramas.</p>
+                            <button class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-2.5 rounded-xl shadow-md shadow-red-600/30">Browse Catalog</button>
+                        </div>
+                    </div>
+                    <div class="bg-[#0b0f19] border-t border-gray-800/80 py-2.5 px-4 flex justify-between items-center text-[10px] text-gray-400">
+                        <div class="flex flex-col items-center"><i data-lucide="home" class="w-4 h-4 mb-0.5"></i><span>Home</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="video" class="w-4 h-4 mb-0.5"></i><span>Shorts</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="search" class="w-4 h-4 mb-0.5"></i><span>Search</span></div>
+                        <div class="flex flex-col items-center text-red-500 font-bold"><i data-lucide="bookmark" class="w-4 h-4 mb-0.5"></i><span>My List</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="shield" class="w-4 h-4 mb-0.5"></i><span>Admin</span></div>
+                    </div>
+                </div>
+
+                <!-- 4. Admin Screen -->
+                <div class="phone-frame flex flex-col justify-between h-[580px]">
+                    <div class="p-4 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-3 text-[11px] text-gray-400">
+                            <span class="font-bold">3:21</span>
+                            <span>78%</span>
+                        </div>
+                        <h3 class="text-base font-extrabold tracking-wide mb-3">ADMIN</h3>
+                        <div class="bg-[#111827] border border-gray-800 rounded-xl p-2.5 mb-3 flex items-center space-x-2">
+                            <span class="bg-emerald-600/20 text-emerald-400 text-[9px] font-bold px-1.5 py-0.5 rounded">FREE</span>
+                            <p class="text-[10px] text-gray-300">Watch & download everything free.</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 mb-3">
+                            <div class="bg-[#111827] border border-gray-800 rounded-xl p-2 text-center">
+                                <span class="text-xs font-bold text-red-500 block">0</span>
+                                <span class="text-[9px] text-gray-400">My List</span>
+                            </div>
+                            <div class="bg-[#111827] border border-gray-800 rounded-xl p-2 text-center">
+                                <span class="text-xs font-bold text-red-500 block">0</span>
+                                <span class="text-[9px] text-gray-400">Watched</span>
+                            </div>
+                            <div class="bg-[#111827] border border-gray-800 rounded-xl p-2 text-center">
+                                <span class="text-xs font-bold text-red-500 block">0</span>
+                                <span class="text-[9px] text-gray-400">Downloads</span>
+                            </div>
+                        </div>
+                        <div class="bg-[#111827] border border-gray-800 rounded-2xl p-3">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <div class="w-6 h-6 rounded-lg bg-red-500/10 flex items-center justify-center">
+                                    <i data-lucide="lock" class="w-3.5 h-3.5 text-red-500"></i>
+                                </div>
+                                <h4 class="text-xs font-extrabold">ADMIN LOGIN</h4>
+                            </div>
+                            <p class="text-[9px] text-gray-400 mb-3">Log in with authorized admin credentials.</p>
+                            <div class="space-y-2 mb-3">
+                                <div class="bg-black border border-gray-800 rounded-lg px-2.5 py-1.5 text-[10px] text-gray-500">Admin Email</div>
+                                <div class="bg-black border border-gray-800 rounded-lg px-2.5 py-1.5 text-[10px] text-gray-500 flex justify-between items-center">
+                                    <span>Password</span>
+                                    <i data-lucide="eye" class="w-3 h-3 text-gray-600"></i>
+                                </div>
+                            </div>
+                            <button class="w-full bg-gray-800 text-gray-400 text-[11px] font-bold py-2 rounded-lg">Log In</button>
+                        </div>
+                    </div>
+                    <div class="bg-[#0b0f19] border-t border-gray-800/80 py-2.5 px-4 flex justify-between items-center text-[10px] text-gray-400">
+                        <div class="flex flex-col items-center"><i data-lucide="home" class="w-4 h-4 mb-0.5"></i><span>Home</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="video" class="w-4 h-4 mb-0.5"></i><span>Shorts</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="search" class="w-4 h-4 mb-0.5"></i><span>Search</span></div>
+                        <div class="flex flex-col items-center"><i data-lucide="bookmark" class="w-4 h4 mb-0.5"></i><span>My List</span></div>
+                        <div class="flex flex-col items-center text-red-500 font-bold"><i data-lucide="shield" class="w-4 h-4 mb-0.5"></i><span>Admin</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-red-950/30 to-rose-950/30 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10 bg-cardBg border border-gray-800/90 p-10 md:p-14 rounded-3xl shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="text-center md:text-left">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Get MovieVault APK</h2>
+                <p class="text-gray-300 text-base max-w-md mb-8">100% Free streaming, offline downloads, and no forced subscriptions. Scan QR code or click download.</p>
+                <a href="https://www.mediafire.com/file/oyvq8by9ptyrsts/MovieVault.apk/file" target="_blank" class="inline-flex items-center space-x-3 px-8 py-4 rounded-2xl font-bold text-base bg-appRed hover:bg-appRedHover text-white shadow-2xl shadow-red-600/40 transition transform hover:-translate-y-1">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    <span>Download from MediaFire</span>
+                </a>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-xl flex flex-col items-center">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://www.mediafire.com/file/oyvq8by9ptyrsts/MovieVault.apk/file" alt="Scan to Download APK" class="w-36 h-36 rounded-lg">
+                <span class="text-gray-800 text-xs font-bold mt-3 flex items-center space-x-1">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5 text-red-600"></i>
+                    <span>Scan to Download</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-800/80 text-center text-gray-500 text-sm">
+        <p>&copy; 2025 MovieVault. All rights reserved. Interconnected with Android App & TMDB API.</p>
+    </footer>
+
+    <!-- JavaScript to Fetch Live TMDB Trending Movies with Fallback -->
+    <script>
+        lucide.createIcons();
+
+        const TMDB_API_KEY = "8f0798214e60a8cd6f6e04266e6e05f5";
+        const grid = document.getElementById("movie-grid");
+
+        const fallbackMovies = [
+            { title: "Avengers: Doomsday", vote_average: 8.4, release_date: "2026-05-01", poster_path: null },
+            { title: "Dune: Part Three", vote_average: 8.9, release_date: "2026-12-18", poster_path: null },
+            { title: "Spider-Man: Brand New Day", vote_average: 8.6, release_date: "2026-07-10", poster_path: null },
+            { title: "The Odyssey", vote_average: 8.0, release_date: "2026-03-15", poster_path: null },
+            { title: "Ray Gunn", vote_average: 7.9, release_date: "2026-06-20", poster_path: null },
+            { title: "The Cat in the Hat", vote_average: 7.0, release_date: "2026-11-06", poster_path: null }
+        ];
+
+        function renderMovies(movies) {
+            grid.innerHTML = "";
+            movies.forEach(movie => {
+                const posterUrl = movie.poster_path
+                    ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+                    : 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&auto=format&fit=crop&q=60';
+                const card = document.createElement("div");
+                card.className = "bg-[#121824] rounded-2xl overflow-hidden border border-gray-800/80 hover:border-red-500/50 transition group shadow-lg";
+                card.innerHTML = `
+                    <div class="relative aspect-[2/3] overflow-hidden bg-gray-900">
+                        <img src="${posterUrl}" alt="${movie.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-2 left-2 bg-red-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow">MOVIE</span>
+                        <span class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm text-amber-400 text-[10px] font-bold px-1.5 py-0.5 rounded flex items-center">
+                            <i data-lucide="star" class="w-3 h-3 fill-amber-400 mr-1"></i>${movie.vote_average ? movie.vote_average.toFixed(1) : '8.0'}
+                        </span>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="font-bold text-xs truncate text-gray-200 group-hover:text-red-400 transition">${movie.title}</h3>
+                        <p class="text-[10px] text-gray-400 mt-0.5">${movie.release_date ? movie.release_date.split('-')[0] : '2026'} • Free</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        async function fetchLiveTrendingMovies() {
+            try {
+                const res = await fetch(`https://api.themoviedb.org/3/trending/movie/week?api_key=${TMDB_API_KEY}`);
+                const data = await res.json();
+                if (data && data.results && data.results.length > 0) {
+                    renderMovies(data.results.slice(0, 12));
+                } else {
+                    renderMovies(fallbackMovies);
+                }
+            } catch (err) {
+                console.warn("CORS or network restriction when opening locally. Using fallback movie catalog:", err);
+                renderMovies(fallbackMovies);
+            }
+        }
+
+        fetchLiveTrendingMovies();
+    </script>
+</body>
+</html>
